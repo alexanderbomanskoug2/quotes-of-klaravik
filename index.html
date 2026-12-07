@@ -1,35 +1,93 @@
 <!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Quotes of Klaravik</title>
+    <meta name="description" content="Ett samlat register över yttranden, klubbade på Klaravik.">
+    <meta name="theme-color" content="#F3EFE6">
+    <meta property="og:title" content="Quotes of Klaravik">
+    <meta property="og:description" content="Ett samlat register över yttranden, klubbade på Klaravik.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300682F'/%3E%3Ctext x='32' y='56' font-family='Georgia,serif' font-size='60' text-anchor='middle' fill='%23F3EFE6'%3E%E2%80%9D%3C/text%3E%3C/svg%3E">
 
-<html>
-    <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
 
-      <meta charset="utf-8">
-    </head>
-    
-    <body>
-        <div class="site-container">
-          <h2 class="site-title">Quotes of Klaravik</h2>
-          
-          <div class="divider div-transparent div-stopper"></div>
-        
-          <div class="quote-block">
-            <h1 id="quoteText" class="quote-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</h1>
-            <h6 id="quoteAuthor" class="quote-author">- Anonymous</h6>
-          </div>
+  <body data-edition="day">
+    <div class="page">
+      <header class="masthead">
+        <p class="kicker"><span id="edition">Dagupplagan</span> · <time id="today"></time></p>
+        <h1 class="site-title">Quotes of Klaravik</h1>
+        <div class="rule" aria-hidden="true"></div>
+      </header>
 
-          <div id="toggleSlideshow">
-            <span>&#9654</span>
-          </div>
+      <main class="stage" id="stage">
+        <p class="lot">
+          <span id="lotNumber">Objekt nr. —</span>
+          <span id="lotTag" class="lot-tag" hidden>Kvällsmaterial</span>
+        </p>
 
-          <div id="toggleWatershed">
-            <span>&#128167;</span>
-          </div>
-        </div>
-        <script src="quotes.js"></script>
-        <script src="script.js"></script>
-    </body>
+        <figure class="quote" id="quote" aria-live="polite">
+          <blockquote id="quoteBody" class="quote-body">
+            <p class="quote-text">Ett ögonblick, auktionen öppnar strax.</p>
+          </blockquote>
+          <figcaption class="quote-author" id="quoteAuthor">— Redaktionen</figcaption>
+        </figure>
+
+        <p class="filter-chip" id="filterChip" hidden>
+          Urval: <span id="filterName"></span>
+          <button type="button" id="clearFilter" class="link-button" aria-label="Visa alla citat igen">visa alla</button>
+        </p>
+      </main>
+
+      <footer class="colophon">
+        <nav class="controls" aria-label="Kontroller">
+          <button type="button" id="prevBtn" class="ctl" aria-label="Föregående citat" title="Föregående (←)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button type="button" id="playBtn" class="ctl" aria-label="Starta bildspel" aria-pressed="false" title="Bildspel (P)">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button type="button" id="nextBtn" class="ctl" aria-label="Nästa citat" title="Nästa (→ eller mellanslag)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+          <span class="ctl-sep" aria-hidden="true"></span>
+          <button type="button" id="watershedBtn" class="ctl" aria-pressed="false" title="Kvällsupplaga (W)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <button type="button" id="registerBtn" class="ctl" aria-label="Personregister" title="Personregister (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>
+          </button>
+          <button type="button" id="shareBtn" class="ctl" aria-label="Kopiera länk till citatet" title="Kopiera länk (C)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>
+          </button>
+        </nav>
+        <p class="hint">Klicka var som helst för nästa citat</p>
+      </footer>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="register" class="register" aria-labelledby="registerTitle">
+      <header class="register-head">
+        <h2 id="registerTitle">Personregister</h2>
+        <button type="button" class="ctl" id="closeRegister" aria-label="Stäng registret">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="register-lede">Samtliga upphovspersoner, i bokstavsordning. Välj ett namn för att endast läsa deras yttranden.</p>
+      <ol class="register-list" id="registerList"></ol>
+      <p class="register-foot">
+        <span id="registerTotal"></span>
+      </p>
+    </dialog>
+
+    <script src="quotes.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
