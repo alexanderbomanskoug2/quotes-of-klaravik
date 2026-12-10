@@ -54,4 +54,5 @@ window.quotes = [
   { text: "Om han säger det, så kommer jag spy… i min mun!!!", author: "Emma R. (HR)", watershed: false },
   { text: "Jag hatar consent", author: "Sonny", watershed: true },
   { text: "Han låter snygg, jag måste googla honom... Äeehhh...", author: "Emelie", watershed: false },
+  { text: "Är det för ditt bajs?", author: "Alexander B. S. & Jens J.", watershed: true },
 ];
